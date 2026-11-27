@@ -1,10 +1,18 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="https://www.thymeleaf.org">
-    <head>
-        <title>Hello World!</title>
-    </head>
-    <body>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hello World! — Photo Kedr</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="page-shell">
+    <section class="card">
         <h1>Hello world!</h1>
-    </body>
+    </section>
+</main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
+</body>
 </html>

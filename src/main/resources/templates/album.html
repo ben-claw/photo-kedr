@@ -7,6 +7,7 @@
     <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
+<header th:replace="~{fragments :: siteHeader}"></header>
 <main class="page-shell page-shell-top">
     <section class="card profile-card profile-card-wide">
         <a class="text-link back-link" th:href="@{/user}">← На мою страницу</a>
@@ -15,7 +16,7 @@
 
         <section class="upload-section" aria-labelledby="upload-heading">
             <h2 id="upload-heading">Загрузить фотографию</h2>
-            <p class="upload-help">Загрузите изображение JPEG, PNG или GIF (до 10 МБ). При загрузке дата берётся из даты изменения исходного файла.</p>
+            <p class="upload-help">Загрузите изображение JPEG, PNG или GIF (до 10 МБ).</p>
             <p class="notice notice-error" th:if="${error}" th:text="${error}" role="alert"></p>
             <form class="form upload-form" th:action="@{/albums/{id}/photos(id=${album.id})}" method="post" enctype="multipart/form-data">
                 <label for="file">Файл изображения</label>
@@ -48,6 +49,7 @@
         </section>
     </section>
 </main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
 <script>
     document.getElementById('file').addEventListener('change', function () {
         const file = this.files && this.files[0];

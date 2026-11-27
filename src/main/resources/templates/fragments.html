@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="site-header" th:fragment="siteHeader">
+    <div class="site-header-inner">
+        <a class="button button-secondary" th:href="@{/}">На главную</a>
+        <nav class="site-nav" aria-label="Пользователь">
+            <div class="site-auth-actions" th:if="${currentUser == null}">
+                <a class="button button-secondary" th:href="@{/login}">Войти</a>
+                <a class="button button-primary" th:href="@{/register}">Зарегистрироваться</a>
+            </div>
+            <a class="button button-primary" th:if="${currentUser != null}" th:href="@{/user}" th:text="${currentUser}">Пользователь</a>
+        </nav>
+    </div>
+</header>
+<footer class="site-footer" th:fragment="siteFooter">
+    <p>Copyright © Photo Kedr</p>
+</footer>
+</body>
+</html>

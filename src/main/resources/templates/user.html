@@ -7,12 +7,12 @@
     <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
+<header th:replace="~{fragments :: siteHeader}"></header>
 <main class="page-shell page-shell-top">
     <section class="card profile-card profile-card-wide">
         <p class="eyebrow">Личный кабинет</p>
         <h1>Привет, <span th:text="${user.login}">пользователь</span>!</h1>
         <p class="profile-meta">ID пользователя: <span th:text="${user.id}">1</span></p>
-
         <section class="albums-section" aria-labelledby="albums-heading">
             <div class="section-heading">
                 <div>
@@ -29,11 +29,11 @@
                 </li>
             </ul>
         </section>
-
         <form class="logout-form" th:action="@{/logout}" method="post">
             <button class="button button-secondary" type="submit">Выйти</button>
         </form>
     </section>
 </main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
 </body>
 </html>

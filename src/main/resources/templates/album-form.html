@@ -7,6 +7,7 @@
     <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
+<header th:replace="~{fragments :: siteHeader}"></header>
 <main class="page-shell">
     <section class="card form-card">
         <a class="text-link back-link" th:href="@{/user}">← На мою страницу</a>
@@ -21,5 +22,6 @@
         </form>
     </section>
 </main>
+<footer th:replace="~{fragments :: siteFooter}"></footer>
 </body>
 </html>
